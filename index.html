@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ur-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Amna, meri jaan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg1:#ffe6ee;--bg2:#f8b4cc;--card:#ffffffd9;--ink:#7a2a45;--accent:#d6406c;--onacc:#fff;--track:#f6cfdb;--paper:#fff6dc;--pink:#4a2a35;--btn:#fff;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;--bg1:#2a1220;--bg2:#4f1d3a;--card:#3c1b30e6;--ink:#ffd9e4;--accent:#ff7aa0;--onacc:#2a1220;--track:#5d2a47;--paper:#3d2433;--pink:#ffe9d9;--btn:#4a2440;}}
+:root[data-theme="dark"]{color-scheme:dark;--bg1:#2a1220;--bg2:#4f1d3a;--card:#3c1b30e6;--ink:#ffd9e4;--accent:#ff7aa0;--onacc:#2a1220;--track:#5d2a47;--paper:#3d2433;--pink:#ffe9d9;--btn:#4a2440}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;height:100%;background:linear-gradient(170deg,var(--bg1),var(--bg2));color:var(--ink);font-family:'Lora',Georgia,serif;font-size:1.05rem;line-height:1.6;overflow:hidden}
+.stage{position:relative;height:100%}
+.bg{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.bg span,.float{position:absolute;bottom:-3rem;opacity:.5;animation:up linear infinite}
+.float{position:fixed;opacity:1;animation:up 3s ease-out forwards;font-size:1.8rem}
+@keyframes up{to{transform:translateY(-115vh)}}
+.dots{position:absolute;top:.9rem;left:0;right:0;display:flex;gap:.35rem;justify-content:center;z-index:2}
+.dots i{width:1.2rem;height:.28rem;border-radius:9px;background:var(--track);transition:background .3s}
+.dots i.on{background:var(--accent)}
+.step{display:none;position:absolute;inset:0;flex-direction:column;padding:2.6rem 1.2rem 1.6rem;overflow-y:auto;text-align:center}
+.step.on{display:flex;animation:fade .5s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wrap{margin:auto;width:100%;max-width:26rem}
+h2{font-family:'Dancing Script',cursive;font-weight:700;font-size:2.5rem;line-height:1.15;margin:.4rem 0 1rem;color:var(--accent)}
+.card{background:var(--card);border-radius:20px;padding:1.4rem 1.3rem;box-shadow:0 6px 24px #d6406c26}
+.card p{margin:0;font-weight:500}
+.bear{width:130px;height:130px;display:block;margin:0 auto}
+.nav{display:flex;gap:.8rem;justify-content:center;margin-top:1.2rem}
+button{font:inherit;font-weight:500;cursor:pointer;border:2px solid var(--accent);background:var(--btn);color:var(--accent);padding:.65rem 1.6rem;border-radius:999px}
+button.next{background:var(--accent);color:var(--onacc)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.openbox{padding:1.6rem 1rem 1rem}
+.openbox .to{font-family:'Dancing Script',cursive;font-weight:700;font-size:2.2rem;color:var(--accent);margin:0}
+.bigheart{display:block;margin:.6rem auto;width:210px;height:200px;padding:0;border:0;background:none;border-radius:0;animation:beat 1.6s ease-in-out infinite}
+.bigheart svg,.healbtn svg{width:100%;height:100%;fill:var(--accent);filter:drop-shadow(0 6px 10px #d6406c55)}
+.tapnote{font-size:.9rem;opacity:.8;margin:0}
+@keyframes beat{50%{transform:scale(1.07)}}
+.env{width:200px;height:140px;margin:0 auto 1.4rem;position:relative}
+.env .paper{position:absolute;left:14px;right:14px;top:0;height:90px;background:var(--paper);border-radius:8px;animation:slide 2.4s ease both;display:grid;place-items:center;font-size:1.6rem}
+.env .body{position:absolute;inset:34px 0 0;background:#fff3d6;border:3px solid #d9b45a;border-radius:8px}
+@keyframes slide{from{transform:translateY(40px)}to{transform:translateY(-10px)}}
+.letter{background:var(--paper);color:var(--pink);text-align:left;max-height:62vh;overflow-y:auto;border-radius:16px;padding:1.3rem;box-shadow:0 6px 24px #d6406c26;font-style:italic}
+.letter p{margin:0 0 1rem}
+.letter .hi,.letter .sg{font-family:'Dancing Script',cursive;font-style:normal;font-weight:700;font-size:1.7rem;color:var(--accent)}
+.letter .sg{text-align:right;margin:0}
+.bears{display:flex;justify-content:center;margin-bottom:.6rem}
+.bears svg{width:110px;height:110px}
+.bears svg+svg{margin-left:-14px}
+.bar{height:14px;background:var(--track);border-radius:9px;overflow:hidden;margin:.8rem 0 .4rem}
+.bar i{display:block;height:100%;width:20%;background:var(--accent);border-radius:9px;transition:width .6s ease}
+.pct{font-weight:500;font-size:1.3rem;margin:0}
+.healbtn{width:84px;height:80px;padding:0;border:0;background:none;border-radius:0;margin-top:.8rem}
+.healbtn.pop svg{animation:beat .4s ease}
+.treaty .hearts{font-size:1.6rem;letter-spacing:.3rem;margin-top:.8rem}
+.sign{font-family:'Dancing Script',cursive;font-weight:700;font-size:1.8rem;color:var(--accent);margin:1rem 0 0!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bear" viewBox="0 0 100 100">
+    <g fill="var(--b)" stroke="var(--s)" stroke-width="3">
+      <circle cx="24" cy="26" r="13"/><circle cx="76" cy="26" r="13"/><circle cx="50" cy="56" r="36"/>
+    </g>
+    <path d="M33 52q6 5 12 0M55 52q6 5 12 0" fill="none" stroke="var(--s)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="29" cy="63" r="5" fill="#f9a8c0" opacity=".7"/><circle cx="71" cy="63" r="5" fill="#f9a8c0" opacity=".7"/>
+    <ellipse cx="50" cy="61" rx="4" ry="3" fill="#c9576f"/>
+    <path d="M45 68q5 4 10 0" fill="none" stroke="var(--s)" stroke-width="2.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+</svg>
+<div class="bg" id="bg"></div>
+<main class="stage">
+  <div class="dots" id="dots"></div>
+
+  <section class="step on">
+    <div class="wrap card openbox">
+      <p class="to">Amna</p>
+      <button class="bigheart" id="open" type="button" aria-label="Khulne ke liye tap karo"><svg viewBox="0 0 24 24"><use href="#heart"/></svg></button>
+      <p class="tapnote">Khulne ke liye dil ko tap karo</p>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="wrap">
+      <svg class="bear" style="--b:#fff;--s:#7a2a45"><use href="#bear"/></svg>
+      <h2>Mujhe pata hai, dil dukha</h2>
+      <div class="card"><p>Mujhe pata hai ke meri kuch baaton aur harkaton ki wajah se tumhara dil dukha hai aur shayad tum mujhse naraz bhi ho. Lekin trust me, mera kabhi bhi tumhein hurt karne ka irada nahi hota.</p></div>
+      <div class="nav"><button data-d="-1">Wapas</button><button class="next" data-d="1">Aage</button></div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="wrap">
+      <svg class="bear" style="--b:#fff;--s:#7a2a45"><use href="#bear"/></svg>
+      <h2>I am really sorry meri jaan</h2>
+      <div class="card"><p>Main janta hun ke sirf sorry keh dene se sab kuch theek nahi ho jata, lekin main dil se tumse maafi mangna chahta hun.</p></div>
+      <div class="nav"><button data-d="-1">Wapas</button><button class="next" data-d="1">Aage</button></div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="wrap">
+      <svg class="bear" style="--b:#fff;--s:#7a2a45"><use href="#bear"/></svg>
+      <h2>Mera wada</h2>
+      <div class="card"><p>Main wada karta hun ke dobara kabhi aisi ghalti nahi karunga jiski wajah se tumhein meri kisi baat se takleef ho ya tumhara dil dukhe. Main apni ghaltiyon ko samjhunga aur khud ko behtar karne ki puri koshish karunga.</p></div>
+      <div class="nav"><button data-d="-1">Wapas</button><button class="next" data-d="1">Aage</button></div>
+    </div>
+  </section>
+
+  <section class="step" id="env">
+    <div class="wrap">
+      <div class="env"><div class="paper">❤️</div><div class="body"></div></div>
+      <h2>Tumhare liye khat...</h2>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="wrap">
+      <h2>Ek pyara sa khat</h2>
+      <div class="letter">
+        <p class="hi">Jana,</p>
+        <p>Mujhe pata hai ke meri kuch baaton aur harkaton ki wajah se tumhara dil dukha hai aur shayad tum mujhse naraz bhi ho. Lekin trust me, mera kabhi bhi tumhein hurt karne ka irada nahi hota.</p>
+        <p>Main janta hun ke sirf sorry keh dene se sab kuch theek nahi ho jata, lekin main dil se tumse maafi mangna chahta hun. I am really sorry meri jaan.</p>
+        <p>Main wada karta hun ke dobara kabhi aisi ghalti nahi karunga jiski wajah se tumhein meri kisi baat se takleef ho ya tumhara dil dukhe. Main apni ghaltiyon ko samjhunga aur khud ko behtar karne ki puri koshish karunga.</p>
+        <p>Main nahi chahta ke meri wajah se tum kabhi udaas ho ya tumhein yeh feel ho ke tumhari feelings mere liye important nahi hain.</p>
+        <p>Jana, tum mere liye bohat special ho aur tumhari khushi mere liye bohat matter karti hai. Main yeh nahi chahta ke humare darmiyan choti choti baatein dooriyan paida karein.</p>
+        <p>Mujhe tumhara wohi pyaar, wohi hasi aur wohi pehle jaisa bond chahiye. Main sirf baatein nahi karna chahta, balkay apne actions se tumhein yaqeen dilana chahta hun ke main waqai apni ghalti sudhar raha hun.</p>
+        <p>Please meri ghalti ko maaf kar do. I promise jana, main dobara tumhein aisi situation mein nahi dalunga.</p>
+        <p>I love you so much meri jaan. ❤️🥺</p>
+        <p class="sg">Tumhara Mirza Bilal</p>
+      </div>
+      <div class="nav"><button data-d="-1">Wapas</button><button class="next" data-d="1">Aage</button></div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="wrap">
+      <div class="bears">
+        <svg style="--b:#fff;--s:#7a2a45"><use href="#bear"/></svg>
+        <svg style="--b:#b9824f;--s:#5e3a1f"><use href="#bear"/></svg>
+      </div>
+      <h2>Maafi meter</h2>
+      <div class="card">
+        <div class="bar"><i id="fill"></i></div>
+        <p class="pct" id="pct">20% maaf kiya</p>
+        <p class="tapnote" id="tip" style="margin-top:.6rem">Mera dil theek karne ke liye dil ko tap karo</p>
+        <button class="healbtn" id="heal" type="button" aria-label="Maafi ke liye tap karo"><svg viewBox="0 0 24 24"><use href="#heart"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="step treaty">
+    <div class="wrap">
+      <h2>Sulah ho gayi! 🕊️</h2>
+      <div class="card">
+        <p>Shukriya meri jaan, mujhe maaf karne ke liye. Main apna wada zaroor nibhaunga. Tum meri duniya ho.</p>
+        <p class="hearts">❤️❤️❤️❤️❤️</p>
+        <p class="sign">Tumhara Mirza Bilal</p>
+      </div>
+      <div class="nav"><button id="again" type="button">Dobara dekho</button></div>
+    </div>
+  </section>
+</main>
+
+<script>
+var steps=[].slice.call(document.querySelectorAll('.step')),dots=document.getElementById('dots'),cur=0,t;
+steps.forEach(function(){dots.appendChild(document.createElement('i'))});
+function go(n){
+  clearTimeout(t);cur=Math.max(0,Math.min(steps.length-1,n));
+  steps.forEach(function(s,i){s.classList.toggle('on',i===cur);if(i===cur)s.scrollTop=0});
+  [].forEach.call(dots.children,function(d,i){d.classList.toggle('on',i<=cur)});
+  if(cur===4)t=setTimeout(function(){go(5)},2800);
+}
+go(0);
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-d]');if(b)go(cur+parseInt(b.dataset.d,10));
+});
+document.getElementById('open').addEventListener('click',function(){go(1)});
+function mk(cls,txt,css){var s=document.createElement('span');s.className=cls;s.textContent=txt;for(var k in css)s.style[k]=css[k];return s}
+var bg=document.getElementById('bg');
+for(var i=0;i<14;i++)bg.appendChild(mk('','💗',{left:Math.random()*95+'%',fontSize:(0.9+Math.random()*1.2)+'rem',animationDuration:(9+Math.random()*9)+'s',animationDelay:(-Math.random()*12)+'s'}));
+function burst(n){for(var i=0;i<n;i++){var s=mk('float',i%2?'❤️':'💖',{left:Math.random()*90+2+'%',animationDelay:Math.random()*.8+'s'});document.body.appendChild(s);setTimeout(function(e){e.remove()},4200,s)}}
+var pct=20,fill=document.getElementById('fill'),pt=document.getElementById('pct'),tip=document.getElementById('tip'),heal=document.getElementById('heal');
+heal.addEventListener('click',function(){
+  if(pct>=100)return;
+  pct=pct===20?50:pct===50?80:100;
+  heal.classList.remove('pop');void heal.offsetWidth;heal.classList.add('pop');
+  fill.style.width=pct+'%';
+  if(pct<100){pt.textContent=pct+'% maaf kiya';tip.textContent='Bas thora aur...'}
+  else{pt.textContent='100% maaf kar diya! 🥹';tip.textContent='';burst(24);t=setTimeout(function(){go(7)},1800)}
+});
+document.getElementById('again').addEventListener('click',function(){pct=20;fill.style.width='20%';pt.textContent='20% maaf kiya';tip.textContent='Mera dil theek karne ke liye dil ko tap karo';go(0)});
+</script>
+</body>
+</html>
