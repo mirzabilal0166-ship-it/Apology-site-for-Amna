@@ -57,13 +57,13 @@ const TEXT = {
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{color-scheme:dark;background:#0b0620;color:var(--cream);font:500 16px/1.65 "Quicksand Variable",Quicksand,system-ui,sans-serif;overflow:hidden}
-#sky{position:fixed;inset:0;width:100%;height:100%;background:radial-gradient(90% 60% at 50% 0,#24124f,#0b0620 75%)}
-section{position:fixed;inset:0;overflow-y:auto;display:flex;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
+#sky{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;background:radial-gradient(90% 60% at 50% 0,#24124f,#0b0620 75%)}
+section{position:fixed;top:0;right:0;bottom:0;left:0;overflow-y:auto;display:flex;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
 section.on{opacity:1;visibility:visible}
 .in{margin:auto;width:100%;max-width:440px;padding:28px 20px;text-align:center}
 h1,h2,p{margin:0}
 h1,h2{font-family:var(--hand);font-weight:700;line-height:1.05;color:var(--gold);text-shadow:0 0 24px #ffb45a55;overflow-wrap:anywhere}
-h1{font-size:clamp(46px,14vw,60px)}h2{font-size:42px}
+h1{font-size:52px;font-size:clamp(46px,14vw,60px)}h2{font-size:42px}
 .sub{color:var(--soft);margin-top:6px}
 button{font:inherit;font-weight:600;color:var(--cream);cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -75,12 +75,13 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .badge{display:inline-block;padding:6px 20px;border-radius:20px;border:1px solid #ffd08a55;background:#2a1a40;color:var(--gold);margin-bottom:22px}
 .year{font:700 76px/1 var(--hand);color:var(--cream)}
 .name{font:700 40px/1.2 var(--hand);color:var(--pink);overflow-wrap:anywhere}
-.line{display:flex;align-items:center;gap:14px;width:210px;margin:16px auto 20px;color:var(--pink)}
+.line{display:flex;align-items:center;width:210px;margin:16px auto 20px;color:var(--pink)}
 .line::before,.line::after{content:"";flex:1;height:1px;background:#ffd08a88}
+.line svg{flex:none;margin:0 14px}
 #message{color:#d6cde8}
 #list{display:grid;gap:12px;margin-top:26px}
-.wish{display:flex;align-items:center;gap:16px;width:100%;min-height:76px;padding:12px 18px;text-align:left;line-height:1.45;border-radius:18px;border:1px solid #6b4a93;background:#1d1140;transition:background .4s,border-color .4s}
-.wish svg{flex:none;width:30px;height:30px;fill:#6b4a93;transition:fill .4s,transform .6s}
+.wish{display:flex;align-items:center;width:100%;min-height:76px;padding:12px 18px;text-align:left;line-height:1.45;border-radius:18px;border:1px solid #6b4a93;background:#1d1140;transition:background .4s,border-color .4s}
+.wish svg{flex:none;margin-right:16px;width:30px;height:30px;fill:#6b4a93;transition:fill .4s,transform .6s}
 .wish span{opacity:0;transition:opacity .6s .15s}
 .wish.open{background:#38205a;border-color:#ffd08a99}
 .wish.open svg{fill:var(--gold);transform:rotate(72deg)}
@@ -88,8 +89,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .paper{margin-top:22px;padding:28px 26px 22px;border-radius:26px;text-align:left;color:#4a2d4e;background:linear-gradient(145deg,#fff5e6,#fae3ea)}
 .paper h2{font-size:33px;color:#7c2f5c;text-shadow:none;margin-bottom:14px}
 .paper p+p{margin-top:16px}
-.sign{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;padding-top:14px;border-top:1px solid #7c2f5c33;font:700 28px/1.2 var(--hand);color:#7c2f5c}
-.sign svg{flex:none}
+.sign{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:14px;border-top:1px solid #7c2f5c33;font:700 28px/1.2 var(--hand);color:#7c2f5c}
+.sign svg{flex:none;margin-right:12px}
 #end .in{margin:auto auto 0;padding-bottom:5vh;opacity:0;transition:opacity 1.4s}
 #end .in.show{opacity:1}
 #end h2{font-size:36px;color:var(--cream)}
@@ -112,7 +113,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
     <circle cx="200" cy="180" r="100" fill="url(#glow)"/>
     <path id="tar" fill="url(#g)"/>
     <path id="edgeL" fill="none" stroke="#ffe0b8" stroke-width="2"/><path id="edgeR" fill="none" stroke="#ffe0b8" stroke-width="2"/>
-    <use href="#mid" fill="none" stroke="#e9dcff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="12 12"/>
+    <use href="#mid" xlink:href="#mid" fill="none" stroke="#e9dcff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="12 12"/>
     <path d="M148 232V160Q148 120 200 120T252 160V232" fill="none" stroke="#fff1cf" stroke-width="5" stroke-linecap="round"/>
     <rect x="146" y="86" width="108" height="46" rx="23" fill="#1a0f3c" stroke="#fff1cf" stroke-width="3"/>
     <text x="200" y="119" font-size="32" fill="#fff1cf">2027</text>
@@ -143,7 +144,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 <section id="hello"><div class="in">
   <div class="badge" id="badge"></div>
   <h1 id="greeting"></h1><div class="year">2027</div><div class="name" id="name"></div>
-  <div class="line"><svg width="22" height="20" viewBox="-11 -14 22 21" fill="currentColor"><use href="#heart"/></svg></div>
+  <div class="line"><svg width="22" height="20" viewBox="-11 -14 22 21" fill="currentColor"><use href="#heart" xlink:href="#heart"/></svg></div>
   <p id="message"></p>
   <button class="go" data-to="wish">Continue</button>
 </div></section>
@@ -157,7 +158,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 <section id="letter"><div class="in">
   <h2 id="letterTitle"></h2><p class="sub" id="letterSub"></p>
   <div class="paper"><h2 id="letterHello"></h2><div id="paras"></div>
-    <div class="sign"><svg width="24" height="22" viewBox="-11 -14 22 21" fill="#d14a76"><use href="#heart"/></svg><span id="letterSign"></span></div></div>
+    <div class="sign"><svg width="24" height="22" viewBox="-11 -14 22 21" fill="#d14a76"><use href="#heart" xlink:href="#heart"/></svg><span id="letterSign"></span></div></div>
   <button class="go" data-to="end">One last surprise</button>
 </div></section>
 
@@ -171,8 +172,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rnd = (a, b) => a + Math.random() * (b - a);
-const ease = t => t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2;
-const svg = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.append(e); return e; };
+const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(2 - 2 * t, 2) / 2;
+const svg = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (attrs.href) e.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', attrs.href); parent.append(e); return e; };
 
 // ---------- text ----------
 for (const k in TEXT) if (typeof TEXT[k] === 'string' && $(k)) $(k).textContent = TEXT[k];
@@ -220,7 +221,7 @@ const COL = ['#ffd08a', '#ff9dbb', '#a9e4ea', '#fff1cf'];
 function heartShape() {
   const outline = []; let prev, sum = 0;
   for (let i = 0; i <= 600; i++) {
-    const a = i / 600 * Math.PI * 2, q = { x: 16 * Math.sin(a) ** 3, y: -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) };
+    const a = i / 600 * Math.PI * 2, q = { x: 16 * Math.pow(Math.sin(a), 3), y: -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) };
     if (prev) sum += Math.hypot(q.x - prev.x, q.y - prev.y); q.d = sum; prev = q; outline.push(q);
   }
   dots = Array.from({ length: 850 }, (_, i) => {
