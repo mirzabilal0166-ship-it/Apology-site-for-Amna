@@ -95,11 +95,19 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 #end .in.show{opacity:1}
 #end h2{font-size:36px;color:var(--cream)}
 #end .go{margin-top:18px}
+#music{position:fixed;top:10px;right:10px;z-index:5;width:44px;height:44px;padding:10px;border-radius:22px;border:1px solid #ffd08a88;background:#2a1a40;color:var(--gold)}
+#music svg{display:block;width:100%;height:100%}
+#music.wait{animation:pulse 1.4s ease-in-out infinite}
+#music.playing .slash{display:none}
+@keyframes pulse{50%{transform:scale(1.15);background:#6b3f6a}}
+@media(prefers-reduced-motion:reduce){#music.wait{animation:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
+<audio id="song" src="/new-year/song.mp3" loop preload="auto"></audio>
+<button id="music" class="wait" type="button" aria-label="Play music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="slash" d="M3 3l18 18"/></svg></button>
 
 <section id="road">
   <svg viewBox="0 0 400 760" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Two people walking from 2026 to 2027">
@@ -274,6 +282,21 @@ function go(id) {
   if (id === 'end') heartShape();
 }
 for (const b of document.querySelectorAll('[data-to]')) b.onclick = () => go(b.dataset.to);
+
+// ---------- music (phones only allow sound after the first tap) ----------
+const song = $('song'), music = $('music'); let muted = false;
+function playSong() { const p = song.play(); if (p) p.catch(() => {}); }
+song.onplaying = () => { music.className = 'playing'; music.setAttribute('aria-label', 'Stop music'); };
+song.onpause = () => { music.className = ''; music.setAttribute('aria-label', 'Play music'); };
+music.onclick = () => { muted = !song.paused; if (muted) song.pause(); else playSong(); };
+const firstTap = e => { if (!muted && song.paused && !music.contains(e.target)) playSong(); };
+document.addEventListener('touchend', firstTap); document.addEventListener('click', firstTap);
+let resume = false;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { resume = !song.paused; song.pause(); } else if (resume) playSong();
+});
+playSong();
+
 addEventListener('resize', size); size(); go('road'); requestAnimationFrame(frame);
 }
 </script>
